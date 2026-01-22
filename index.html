@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>my profil</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: black;
+        color: #00ffcc;
+        overflow-x: hidden;
+    }
+
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: -1;
+    }
+
+    header {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .container {
+        background: rgba(0,0,0,0.7);
+        border: 1px solid #00ffcc;
+        border-radius: 20px;
+        padding: 30px;
+        width: 90%;
+        box-shadow: 0 0 25px #00ffcc;
+    }
+
+    .profile-img {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        border: 3px solid #00ffcc;
+        box-shadow: 0 0 20px #00ffcc;
+        object-fit: cover;
+        margin-bottom: 0 auto 10px;
+        display: block;
+    }
+
+    h1 {
+        margin-bottom: 5px;
+    }
+
+    .role {
+        font-size: 14px;
+        opacity: 0.8;
+        margin-bottom: 20px;
+    }
+
+    .info p {
+        font-size: 14px;
+        margin: 6px 0;
+    }
+
+    .stats {
+        margin-top: 20px;
+        text-align: left;
+    }
+
+    .stats span {
+        font-size: 13px;
+    }
+
+    .bar {
+        background: #003333;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 10px;
+    }
+
+    .fill {
+        height: 10px;
+        background: #00ffcc;
+        width: 0;
+        animation: load 2s forwards;
+    }
+
+    @keyframes load {
+        to { width: var(--value); }
+    }
+
+    footer {
+        text-align: center;
+        padding: 10px;
+        font-size: 12pc;
+        opacity: 0.7px
+    }
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+<header>
+    <div class="container">
+        <img src="profile.png" alt="foto Evan" class="profile-img">
+
+        <h1>EVAN SUHENDRA</h1>
+        <div class="role">Pelajar</div>
+
+        <div class="info">
+            <p><b>Domisili:</b> Ds. Cibeureum</p>
+            <p><b>TTL:</b> Lebak, 30 Desember 2008</p>
+            <p><b>Cita-cita:</b> enginering</p>
+        </div>
+
+        <div class=:"stats">
+            <span>HTML</span>
+            <div class="bar"><div class="fill" style="--value:85%"></div></div>
+
+            <span>CSS</span>
+            <div class="bar"><div class="fill" style="--value:80%"></div></div>
+
+            <span>JavaScript</span>
+            <div class="bar"><div class="fill" style="--value:88%"></div></div>
+        </div>
+    </div>
+</header>
+
+<footer>
+    &copy; 2026 Evan Suhendra
+</footer>
+
+<script>
+/* MATRIX RAIN */
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = windiw.innerHeight;
+
+const chars = "01EVANSUHENDRA";
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+const drop = [];
+
+for (let i = 0; i <columns; i++) {
+    drops[i] = 1;
+}
+
+function draw() {
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#00ffcc";
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+        const text = chars[Math,floor(Math.random() * chars.length)];
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                drops[i] = 0;
+            }
+            drops[i]++;
+    }
+}
+
+setInterval(draw, 33);
+
+window.onreSize = () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+};
+</script>
+
+</body>
+</html>
